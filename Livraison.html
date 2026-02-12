@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livraison & Suivi | MO Sublimation - Port-au-Prince et toute Haïti</title>
+    <meta name="description" content="Informations de livraison MO Sublimation. Délais, frais, zones de couverture Port-au-Prince et province. Suivi de commande en temps réel.">
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Commun -->
+    <link rel="stylesheet" href="style.css">
+    <!-- CSS Spécifique Livraison -->
+    <link rel="stylesheet" href="Livraison.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <!-- Leaflet CSS pour la carte -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">MO<span class="logo-highlight">SUB</span></span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="catalogue.html" class="nav-link">Catalogue</a></li>
+                <li><a href="design-personnalise.html" class="nav-link">Design Sur Mesure</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="a-propos.html" class="nav-link">À Propos</a></li>
+                <li><a href="livraison.html" class="nav-link active">Livraison</a></li>
+                <li><a href="recompenses.html" class="nav-link">Récompenses</a></li>
+                <li class="nav-cta">
+                    <a href="https://wa.me/50941955178" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section Livraison -->
+    <section class="livraison-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Livraison <span class="highlight">rapide</span> et sécurisée
+                </h1>
+                <p class="hero-subtitle">
+                    Nous livrons vos articles personnalisés partout en Haïti. 
+                    <strong>Délais garantis, suivi en temps réel, emballage protecteur.</strong>
+                </p>
+                
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Livraison en 24-72h</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Port-au-Prince & Province</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Emballage sécurisé</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Suivi WhatsApp</span>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="#suivi" class="btn btn-primary btn-large">
+                        <i class="fas fa-truck"></i> Suivre ma commande
+                    </a>
+                    <a href="#zones" class="btn btn-secondary btn-large">
+                        <i class="fas fa-map"></i> Voir les zones de livraison
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-pattern">
+            <div class="pattern-truck">
+                <i class="fas fa-truck"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Calculateur de Livraison -->
+    <section class="section calculateur">
+        <div class="container">
+            <div class="calculateur-container glass">
+                <div class="calculateur-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-calculator"></i> Calculateur de <span class="highlight">livraison</span>
+                    </h2>
+                    <p>Estimez les frais et délais de livraison pour votre commande</p>
+                </div>
+                
+                <div class="calculateur-content">
+                    <div class="calculateur-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zone-livraison">Zone de livraison *</label>
+                                <select id="zone-livraison" class="form-control">
+                                    <option value="">Sélectionnez votre zone</option>
+                                    <option value="port-au-prince-centre">Port-au-Prince (Centre-ville)</option>
+                                    <option value="port-au-prince">Port-au-Prince (Autres quartiers)</option>
+                                    <option value="petion-ville">Pétion-Ville</option>
+                                    <option value="delmas">Delmas</option>
+                                    <option value="carrefour">Carrefour</option>
+                                    <option value="tabarre">Tabarre</option>
+                                    <option value="croix-des-bouquets">Croix-des-Bouquets</option>
+                                    <option value="province-nord">Province (Nord)</option>
+                                    <option value="province-sud">Province (Sud)</option>
+                                    <option value="province-artibonite">Province (Artibonite)</option>
+                                    <option value="province-autres">Autres provinces</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="type-commande">Type de commande</label>
+                                <select id="type-commande" class="form-control">
+                                    <option value="standard">Standard (1-5 articles)</option>
+                                    <option value="moyenne">Moyenne (6-20 articles)</option>
+                                    <option value="gros-volume">Gros volume (21+ articles)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="urgence">Urgence de livraison</label>
+                            <div class="urgence-options">
+                                <label class="option-urgence">
+                                    <input type="radio" name="urgence" value="standard" checked>
+                                    <div class="option-content">
+                                        <div class="option-icon">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="option-text">
+                                            <h4>Standard</h4>
+                                            <p>3-5 jours ouvrables</p>
+                                        </div>
+                                    </div>
+                                </label>
+                                
+                                <label class="option-urgence">
+                                    <input type="radio" name="urgence" value="express">
+                                    <div class="option-content">
+                                        <div class="option-icon">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div class="option-text">
+                                            <h4>Express</h4>
+                                            <p>24-48 heures</p>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button id="calculer-livraison" class="btn btn-primary">
+                            <i class="fas fa-calculator"></i> Calculer la livraison
+                        </button>
+                    </div>
+                    
+                    <div class="calculateur-resultat">
+                        <div class="resultat-content">
+                            <h3><i class="fas fa-receipt"></i> Estimation de livraison</h3>
+                            
+                            <div class="resultat-details">
+                                <div class="detail">
+                                    <span class="label">Zone :</span>
+                                    <span class="value" id="result-zone">-</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Délai estimé :</span>
+                                    <span class="value" id="result-delai">-</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Frais de livraison :</span>
+                                    <span class="value" id="result-frais">-</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Type :</span>
+                                    <span class="value" id="result-type">-</span>
+                                </div>
+                            </div>
+                            
+                            <div class="resultat-total">
+                                <div class="total-label">Total livraison :</div>
+                                <div class="total-value" id="result-total">0 HTG</div>
+                            </div>
+                            
+                            <p class="resultat-note">
+                                <i class="fas fa-info-circle"></i> 
+                                Estimation indicative. Frais exacts confirmés lors de la commande.
+                            </p>
+                            
+                            <div class="resultat-actions">
+                                <a href="https://wa.me/50941955178?text=Bonjour,%20je%20souhaite%20une%20commande%20avec%20livraison" 
+                                   class="btn btn-primary btn-small" target="_blank">
+                                    <i class="fab fa-whatsapp"></i> Commander avec livraison
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Suivi de Commande -->
+    <section id="suivi" class="section suivi">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Suivi de <span class="highlight">commande</span></h2>
+                <p class="section-subtitle">
+                    Suivez l'état de votre commande en temps réel
+                </p>
+            </div>
+            
+            <div class="suivi-container glass">
+                <div class="suivi-form">
+                    <h3><i class="fas fa-search"></i> Entrez vos informations</h3>
+                    <p>Pour suivre votre commande, entrez votre numéro de commande et votre numéro WhatsApp</p>
+                    
+                    <div class="form-suivi">
+                        <div class="form-group">
+                            <label for="numero-commande">Numéro de commande *</label>
+                            <input type="text" id="numero-commande" 
+                                   placeholder="Ex: MOSUB-2024-001"
+                                   pattern="MOSUB-\d{4}-\d{3}">
+                            <small>Format: MOSUB-AAAA-NNN (sur votre reçu WhatsApp)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="whatsapp-suivi">Numéro WhatsApp *</label>
+                            <input type="tel" id="whatsapp-suivi" 
+                                   placeholder="Ex: 50941955178"
+                                   pattern="509\d{8}">
+                            <small>Le numéro utilisé pour commander</small>
+                        </div>
+                        
+                        <button id="suivre-commande" class="btn btn-primary btn-full">
+                            <i class="fas fa-search"></i> Suivre ma commande
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="suivi-resultat">
+                    <div class="resultat-etat">
+                        <div class="etat-header">
+                            <h3>État de la commande</h3>
+                            <div class="commande-numero" id="commande-numero-display">-</div>
+                        </div>
+                        
+                        <div class="timeline">
+                            <!-- Étape 1 -->
+                            <div class="timeline-step active">
+                                <div class="step-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Commande confirmée</h4>
+                                    <p>Votre commande a été validée et est en attente de production</p>
+                                    <div class="step-date" id="step-date-1">-</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Étape 2 -->
+                            <div class="timeline-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>En production</h4>
+                                    <p>Vos articles sont en cours de personnalisation</p>
+                                    <div class="step-date" id="step-date-2">-</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Étape 3 -->
+                            <div class="timeline-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Prêt pour livraison</h4>
+                                    <p>Votre commande est emballée et prête à être expédiée</p>
+                                    <div class="step-date" id="step-date-3">-</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Étape 4 -->
+                            <div class="timeline-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>En cours de livraison</h4>
+                                    <p>Votre colis est en route vers votre adresse</p>
+                                    <div class="step-date" id="step-date-4">-</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Étape 5 -->
+                            <div class="timeline-step">
+                                <div class="step-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="step-content">
+                                    <h4>Livrée</h4>
+                                    <p>Votre commande a été livrée avec succès</p>
+                                    <div class="step-date" id="step-date-5">-</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="etat-contact">
+                            <h4><i class="fas fa-headset"></i> Besoin d'aide ?</h4>
+                            <p>Contactez notre équipe logistique :</p>
+                            <div class="contact-info">
+                                <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp :</strong> +509 41 95 51 78</p>
+                                <p><i class="fas fa-envelope"></i> <strong>Email :</strong> livraison@mosublimation.ht</p>
+                                <p><i class="fas fa-clock"></i> <strong>Support :</strong> Lundi-Vendredi, 8h-17h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Zones de Livraison -->
+    <section id="zones" class="section zones">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Zones de <span class="highlight">livraison</span></h2>
+                <p class="section-subtitle">
+                    Nous couvrons Port-au-Prince et les principales villes d'Haïti
+                </p>
+            </div>
+            
+            <div class="zones-content">
+                <div class="zones-info">
+                    <div class="zone-categories">
+                        <div class="zone-category">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-city"></i>
+                                </div>
+                                <h3>Zone 1 : Port-au-Prince</h3>
+                            </div>
+                            <div class="category-zones">
+                                <div class="zone-item">
+                                    <span class="zone-name">Centre-ville</span>
+                                    <span class="zone-delai">24-48h</span>
+                                    <span class="zone-prix">250 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Pétion-Ville</span>
+                                    <span class="zone-delai">24-48h</span>
+                                    <span class="zone-prix">300 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Delmas</span>
+                                    <span class="zone-delai">24-48h</span>
+                                    <span class="zone-prix">300 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Carrefour</span>
+                                    <span class="zone-delai">48-72h</span>
+                                    <span class="zone-prix">350 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Tabarre</span>
+                                    <span class="zone-delai">48-72h</span>
+                                    <span class="zone-prix">350 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Croix-des-Bouquets</span>
+                                    <span class="zone-delai">48-72h</span>
+                                    <span class="zone-prix">400 HTG</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="zone-category">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-map"></i>
+                                </div>
+                                <h3>Zone 2 : Province</h3>
+                            </div>
+                            <div class="category-zones">
+                                <div class="zone-item">
+                                    <span class="zone-name">Cap-Haïtien</span>
+                                    <span class="zone-delai">5-7 jours</span>
+                                    <span class="zone-prix">1,500 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Gonaïves</span>
+                                    <span class="zone-delai">4-6 jours</span>
+                                    <span class="zone-prix">1,200 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Saint-Marc</span>
+                                    <span class="zone-delai">4-6 jours</span>
+                                    <span class="zone-prix">1,200 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Jacmel</span>
+                                    <span class="zone-delai">3-5 jours</span>
+                                    <span class="zone-prix">800 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Les Cayes</span>
+                                    <span class="zone-delai">5-7 jours</span>
+                                    <span class="zone-prix">1,500 HTG</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-name">Jérémie</span>
+                                    <span class="zone-delai">6-8 jours</span>
+                                    <span class="zone-prix">1,800 HTG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="zones-notes">
+                        <div class="note">
+                            <h4><i class="fas fa-info-circle"></i> Notes importantes</h4>
+                            <ul>
+                                <li>Les délais sont estimés à partir de la fin de production</li>
+                                <li>Frais variables selon le poids et volume de la commande</li>
+                                <li>Livraison express disponible (+50% du tarif)</li>
+                                <li>Retrait gratuit possible à notre atelier (Port-au-Prince)</li>
+                                <li>Pas de livraison les dimanches et jours fériés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="zones-carte">
+                    <div class="carte-container">
+                        <div id="map" class="carte"></div>
+                        <div class="carte-legend">
+                            <h4><i class="fas fa-map-pin"></i> Légende</h4>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background-color: #00d4ff;"></span>
+                                <span>Zone 1 (24-72h)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background-color: #7b2cbf;"></span>
+                                <span>Zone 2 (3-5 jours)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background-color: #ff6b6b;"></span>
+                                <span>Zone 3 (5-8 jours)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Processus Livraison -->
+    <section class="section processus">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Processus de <span class="highlight">livraison</span></h2>
+                <p class="section-subtitle">
+                    Comment fonctionne notre service de livraison, étape par étape
+                </p>
+            </div>
+            
+            <div class="processus-steps">
+                <div class="processus-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3>Validation commande</h3>
+                        </div>
+                        <p>Après votre commande WhatsApp, nous confirmons les détails et calculons les frais exacts de livraison.</p>
+                    </div>
+                </div>
+                
+                <div class="processus-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <h3>Production</h3>
+                        </div>
+                        <p>Nous produisons vos articles personnalisés avec contrôle qualité à chaque étape.</p>
+                    </div>
+                </div>
+                
+                <div class="processeus-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <h3>Emballage</h3>
+                        </div>
+                        <p>Vos articles sont soigneusement emballés pour protection optimale pendant le transport.</p>
+                    </div>
+                </div>
+                
+                <div class="processus-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h3>Expédition</h3>
+                        </div>
+                        <p>Votre colis est pris en charge par notre service de livraison partenaire.</p>
+                    </div>
+                </div>
+                
+                <div class="processus-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h3>Suivi</h3>
+                        </div>
+                        <p>Vous recevez des mises à jour WhatsApp sur l'état de votre livraison.</p>
+                    </div>
+                </div>
+                
+                <div class="processus-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-header">
+                            <div class="step-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3>Réception</h3>
+                        </div>
+                        <p>Livraison à votre porte avec vérification et paiement du solde si nécessaire.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section FAQ Livraison -->
+    <section class="section faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">FAQ <span class="highlight">Livraison</span></h2>
+                <p class="section-subtitle">
+                    Réponses aux questions fréquentes sur notre service de livraison
+                </p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Combien de temps prend la livraison ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Les délais varient selon votre zone :</p>
+                        <ul>
+                            <li><strong>Port-au-Prince :</strong> 24 à 72 heures</li>
+                            <li><strong>Périphérie Port-au-Prince :</strong> 2 à 4 jours</li>
+                            <li><strong>Province proche :</strong> 3 à 5 jours</li>
+                            <li><strong>Province éloignée :</strong> 5 à 8 jours</li>
+                        </ul>
+                        <p>Ces délais commencent une fois la production terminée.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Comment sont calculés les frais de livraison ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Les frais dépendent de trois facteurs :</p>
+                        <ol>
+                            <li><strong>Zone géographique :</strong> Distance depuis notre atelier</li>
+                            <li><strong>Poids et volume :</strong> Nombre et taille des articles</li>
+                            <li><strong>Urgence :</strong> Standard vs Express</li>
+                        </ol>
+                        <p>Utilisez notre calculateur en haut de page pour une estimation.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Puis-je suivre ma commande en temps réel ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oui ! Nous offrons deux options de suivi :</p>
+                        <ul>
+                            <li><strong>WhatsApp :</strong> Mises à jour régulières par message</li>
+                            <li><strong>Page web :</strong> Utilisez notre outil de suivi ci-dessus</li>
+                        </ul>
+                        <p>Pour le suivi web, vous avez besoin de votre numéro de commande et de votre numéro WhatsApp.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Que faire si je ne suis pas disponible à la livraison ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Plusieurs options s'offrent à vous :</p>
+                        <ul>
+                            <li><strong>Nouvelle tentative :</strong> Nous repassons le lendemain</li>
+                            <li><strong>Point relais :</strong> Livraison à une adresse de confiance</li>
+                            <li><strong>Retrait atelier :</strong> Gratuit à notre atelier Port-au-Prince</li>
+                            <li><strong>Report :</strong> Reprogrammation à une date ultérieure</li>
+                        </ul>
+                        <p>Contactez-nous sur WhatsApp pour organiser une solution.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Livrez-vous les dimanches et jours fériés ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Non, nos livraisons s'effectuent uniquement :</p>
+                        <ul>
+                            <li><strong>Jours :</strong> Lundi au samedi</li>
+                            <li><strong>Heures :</strong> 8h00 à 18h00</li>
+                            <li><strong>Exceptions :</strong> Certains jours fériés (consultation requise)</li>
+                        </ul>
+                        <p>Pour les commandes urgentes, contactez-nous pour discuter des options.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Que faire en cas de problème avec ma livraison ?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>En cas de problème, contactez immédiatement :</p>
+                        <ul>
+                            <li><strong>WhatsApp :</strong> +509 41 95 51 78</li>
+                            <li><strong>Email :</strong> livraison@mosublimation.ht</li>
+                        </ul>
+                        <p>Préparez votre numéro de commande et décrivez le problème. Nous résolvons généralement les problèmes dans les 24 heures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section CTA Livraison -->
+    <section class="section livraison-cta">
+        <div class="container">
+            <div class="cta-content glass">
+                <div class="cta-text">
+                    <h2>Prêt à commander avec livraison ?</h2>
+                    <p>Contactez-nous sur WhatsApp pour discuter de votre projet et obtenir un devis de livraison personnalisé.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-method">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>Service Livraison</strong>
+                                <p>+509 41 95 51 78</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Heures de contact</strong>
+                                <p>Lun-Ven : 8h-18h | Sam : 9h-14h</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Atelier principal</strong>
+                                <p>Port-au-Prince, Haïti</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-actions">
+                    <a href="https://wa.me/50941955178?text=Bonjour%20service%20livraison,%20je%20souhaite%20commander%20avec%20livraison%20à%20domicile." 
+                       class="btn btn-primary btn-large" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander avec livraison
+                    </a>
+                    <a href="tel:+50941955178" class="btn btn-secondary btn-large">
+                        <i class="fas fa-phone-alt"></i> Appeler le service
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        MO<span class="logo-highlight">SUB</span>LIMATION
+                    </a>
+                    <p class="footer-description">
+                        Service de livraison professionnel en Haïti. 
+                        Rapide, sécurisé et fiable pour vos articles personnalisés.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informations livraison</h4>
+                    <ul class="footer-links">
+                        <li><a href="#zones">Zones de livraison</a></li>
+                        <li><a href="#suivi">Suivi de commande</a></li>
+                        <li><a href="#faq">FAQ Livraison</a></li>
+                        <li><a href="confidentialite.html">Politique de livraison</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Service client livraison</h4>
+                    <div class="footer-contact">
+                        <p><i class="fab fa-whatsapp"></i> +509 41 95 51 78</p>
+                        <p><i class="fas fa-envelope"></i> livraison@mosublimation.ht</p>
+                        <p><i class="fas fa-clock"></i> Lun-Sam : 8h-18h</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Atelier : Port-au-Prince</p>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Liens utiles</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalogue.html">Catalogue produits</a></li>
+                        <li><a href="design-personnalise.html">Design sur mesure</a></li>
+                        <li><a href="blog.html">Blog & conseils</a></li>
+                        <li><a href="recompenses.html">Programme récompenses</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2024</span> MO Sublimation. Tous droits réservés.</p>
+                <p class="footer-credits">
+                    <i class="fas fa-truck"></i> Service de livraison actif dans toute Haïti
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/50941955178" class="whatsapp-float" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <!-- Leaflet JS pour la carte -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="Livraison.js"></script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offres Spéciales | MO Sublimation - Promotions en Haïti</title>
+    <meta name="description" content="Profitez des offres spéciales MO Sublimation en Haïti. Codes promo, réductions et packs promotionnels sur articles personnalisés.">
+    
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CSS Spécifique Offres -->
+    <link rel="stylesheet" href="Offre.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">MO<span class="logo-highlight">Print</span></span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="catalogue.html" class="nav-link">Catalogue</a></li>
+                <li><a href="offres.html" class="nav-link active">Offres</a></li>
+                <li><a href="design.html" class="nav-link">Design</a></li>
+                <li><a href="ambassadeurs.html" class="nav-link">Ambassadeurs</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-cta">
+                    <a href="https://wa.me/50941955178" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Offres -->
+    <section class="offers-hero">
+        <div class="container">
+            <div class="offers-hero-content">
+                <h1 class="offers-title">🎁 Offres Spéciales</h1>
+                <p class="offers-subtitle">
+                    Promotions exclusives, codes promo et packs économiques sur nos articles personnalisés.
+                    <strong>Économisez jusqu'à 30% sur vos projets !</strong>
+                </p>
+                <div class="hero-buttons">
+                    <a href="#current-offers" class="btn btn-primary btn-large">
+                        <i class="fas fa-fire"></i> Voir les offres
+                    </a>
+                    <a href="https://wa.me/50941955178?text=Bonjour!%20Je%20regarde%20vos%20offres%20spéciales" 
+                       class="btn btn-secondary btn-large" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp rapide
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offres en cours -->
+    <section id="current-offers" class="section offers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🔥 <span class="highlight">Promotions</span> du moment</h2>
+                <p class="section-subtitle">
+                    Offres valables jusqu'à épuisement ou date limite indiquée
+                </p>
+            </div>
+
+            <!-- Compte à rebours -->
+            <div class="flash-sale-alert glass">
+                <div class="flash-header">
+                    <h3><i class="fas fa-bolt"></i> VENTE FLASH - 48H seulement !</h3>
+                    <p>Temps restant :</p>
+                    <div class="countdown-timer">
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="days">02</span>
+                            <span class="countdown-label">Jours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="hours">16</span>
+                            <span class="countdown-label">Heures</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="minutes">45</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="seconds">30</span>
+                            <span class="countdown-label">Secondes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille des offres -->
+            <div class="offers-grid">
+                <!-- Offre 1 - Featured -->
+                <div class="offer-card glass featured">
+                    <div class="offer-badge">FLASH</div>
+                    <div class="offer-header">
+                        <h3 class="offer-title">Pack T-shirts Événement</h3>
+                        <p class="offer-subtitle">Pour équipes, mariages, conférences</p>
+                        <div class="offer-price">
+                            <span class="current-price">2,450 HTG</span>
+                            <span class="original-price">3,500 HTG</span>
+                            <span class="discount-badge">-30%</span>
+                        </div>
+                    </div>
+                    <div class="offer-content">
+                        <ul class="offer-features">
+                            <li><i class="fas fa-check"></i> Minimum 10 pièces</li>
+                            <li><i class="fas fa-check"></i> Design personnalisé inclus</li>
+                            <li><i class="fas fa-check"></i> Toutes tailles disponibles</li>
+                            <li><i class="fas fa-check"></i> Livraison gratuite P-au-P</li>
+                        </ul>
+                    </div>
+                    <div class="offer-footer">
+                        <div class="coupon-section">
+                            <span class="coupon-code">FLASH30</span>
+                            <button class="btn-copy" onclick="copyCoupon('FLASH30', this)">
+                                <i class="far fa-copy"></i> Copier
+                            </button>
+                        </div>
+                        <div class="offer-expiry">
+                            <i class="fas fa-clock"></i> Expire dans 48h
+                        </div>
+                        <a href="https://wa.me/50941955178?text=Bonjour!%20Offre%20FLASH30%20-%20Pack%20T-shirts%20Événement%20-%20Je%20veux%20commander" 
+                           class="btn btn-primary btn-block" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Utiliser cette offre
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Offre 2 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge">POPULAIRE</div>
+                    <div class="offer-header">
+                        <h3 class="offer-title">Pack Tasses Entreprise</h3>
+                        <p class="offer-subtitle">Cadeaux d'affaires & promotion</p>
+                        <div class="offer-price">
+                            <span class="current-price">850 HTG</span>
+                            <span class="original-price">1,150 HTG</span>
+                            <span class="discount-badge">-25%</span>
+                        </div>
+                    </div>
+                    <div class="offer-content">
+                        <ul class="offer-features">
+                            <li><i class="fas fa-check"></i> Minimum 20 pièces</li>
+                            <li><i class="fas fa-check"></i> Logo personnalisé</li>
+                            <li><i class="fas fa-check"></i> Résistance à la chaleur</li>
+                            <li><i class="fas fa-check"></i> Emballage cadeau inclus</li>
+                        </ul>
+                    </div>
+                    <div class="offer-footer">
+                        <div class="coupon-section">
+                            <span class="coupon-code">TASSE25</span>
+                            <button class="btn-copy" onclick="copyCoupon('TASSE25', this)">
+                                <i class="far fa-copy"></i> Copier
+                            </button>
+                        </div>
+                        <div class="offer-expiry">
+                            <i class="fas fa-calendar"></i> Jusqu'au 30/03
+                        </div>
+                        <a href="https://wa.me/50941955178?text=Bonjour!%20Offre%20TASSE25%20-%20Pack%20Tasses%20Entreprise%20-%20Je%20veux%20commander" 
+                           class="btn btn-outline btn-block" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Commander
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Offre 3 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge">NOUVEAU</div>
+                    <div class="offer-header">
+                        <h3 class="offer-title">Première Commande</h3>
+                        <p class="offer-subtitle">Bienvenue chez MO Sublimation</p>
+                        <div class="offer-price">
+                            <span class="current-price">-15%</span>
+                            <span class="original-price">sur commande</span>
+                        </div>
+                    </div>
+                    <div class="offer-content">
+                        <ul class="offer-features">
+                            <li><i class="fas fa-check"></i> Valable première commande</li>
+                            <li><i class="fas fa-check"></i> Minimum 5,000 HTG</li>
+                            <li><i class="fas fa-check"></i> Tous produits éligibles</li>
+                            <li><i class="fas fa-check"></i> Pas de limite quantité</li>
+                        </ul>
+                    </div>
+                    <div class="offer-footer">
+                        <div class="coupon-section">
+                            <span class="coupon-code">BIENVENUE15</span>
+                            <button class="btn-copy" onclick="copyCoupon('BIENVENUE15', this)">
+                                <i class="far fa-copy"></i> Copier
+                            </button>
+                        </div>
+                        <div class="offer-expiry">
+                            <i class="fas fa-infinity"></i> Offre permanente
+                        </div>
+                        <a href="https://wa.me/50941955178?text=Bonjour!%20Première%20commande%20-%20Code%20BIENVENUE15%20-%20Je%20veux%20un%20devis" 
+                           class="btn btn-outline btn-block" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Utiliser l'offre
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Offre 4 -->
+                <div class="offer-card glass">
+                    <div class="offer-badge">BUNDLE</div>
+                    <div class="offer-header">
+                        <h3 class="offer-title">Pack Business</h3>
+                        <p class="offer-subtitle">Pour entrepreneurs & revendeurs</p>
+                        <div class="offer-price">
+                            <span class="current-price">12,500 HTG</span>
+                            <span class="original-price">18,000 HTG</span>
+                            <span class="discount-badge">-30%</span>
+                        </div>
+                    </div>
+                    <div class="offer-content">
+                        <ul class="offer-features">
+                            <li><i class="fas fa-check"></i> 10 T-shirts personnalisés</li>
+                            <li><i class="fas fa-check"></i> 10 Tasses personnalisées</li>
+                            <li><i class="fas fa-check"></i> 20 Porte-clés promotionnels</li>
+                            <li><i class="fas fa-check"></i> Support marketing inclus</li>
+                        </ul>
+                    </div>
+                    <div class="offer-footer">
+                        <div class="coupon-section">
+                            <span class="coupon-code">BUSINESS25</span>
+                            <button class="btn-copy" onclick="copyCoupon('BUSINESS25', this)">
+                                <i class="far fa-copy"></i> Copier
+                            </button>
+                        </div>
+                        <div class="offer-expiry">
+                            <i class="fas fa-users"></i> Pour partenaires
+                        </div>
+                        <a href="https://wa.me/50941955178?text=Bonjour!%20Pack%20Business%20-%20Code%20BUSINESS25%20-%20Je%20veux%20plus%20d'infos" 
+                           class="btn btn-outline btn-block" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Demander ce pack
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offre Événement -->
+    <section class="bundle-section">
+        <div class="container">
+            <div class="bundle-offer glass">
+                <div class="bundle-content">
+                    <h2 class="bundle-title">🎪 Offre Événement Complète</h2>
+                    <p class="bundle-subtitle">Tout ce dont vous avez besoin pour un événement réussi</p>
+                    
+                    <div class="bundle-includes">
+                        <div class="bundle-item">
+                            <i class="fas fa-tshirt"></i>
+                            <span>50 T-shirts personnalisés</span>
+                        </div>
+                        <div class="bundle-item">
+                            <i class="fas fa-mug-hot"></i>
+                            <span>50 Tasses souvenir</span>
+                        </div>
+                        <div class="bundle-item">
+                            <i class="fas fa-key"></i>
+                            <span>100 Porte-clés promotionnels</span>
+                        </div>
+                        <div class="bundle-item">
+                            <i class="fas fa-hat-cowboy"></i>
+                            <span>50 Casquettes/bobs</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bundle-price">
+                        <div class="price-display">
+                            <span class="final-price">95,000 HTG</span>
+                            <span class="original-bundle-price">135,000 HTG</span>
+                            <span class="savings">Économisez 40,000 HTG</span>
+                        </div>
+                        <p class="price-note">Design sur mesure + livraison sur site inclus</p>
+                    </div>
+                    
+                    <a href="https://wa.me/50941955178?text=Bonjour!%20Je%20suis%20intéressé%20par%20l'Offre%20Événement%20Complète%20-%20Je%20veux%20un%20devis%20personnalisé" 
+                       class="btn btn-primary btn-large" target="_blank">
+                        <i class="fas fa-calendar-check"></i> Demander un devis événement
+                    </a>
+                </div>
+                <div class="bundle-visual">
+                    <div class="visual-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programme Fidélité -->
+    <section class="loyalty-section">
+        <div class="container">
+            <div class="loyalty-program glass">
+                <div class="loyalty-header">
+                    <h2 class="section-title">👑 <span class="highlight">Programme</span> Fidélité</h2>
+                    <p class="section-subtitle">Plus vous commandez, plus vous économisez</p>
+                </div>
+                
+                <div class="loyalty-steps">
+                    <div class="loyalty-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>2 commandes</h4>
+                            <p>-5% sur votre 3ème commande</p>
+                        </div>
+                    </div>
+                    <div class="loyalty-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>5 commandes</h4>
+                            <p>-10% sur votre 6ème commande</p>
+                        </div>
+                    </div>
+                    <div class="loyalty-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>10 commandes</h4>
+                            <p>-20% sur votre 11ème commande</p>
+                        </div>
+                    </div>
+                    <div class="loyalty-step">
+                        <div class="step-number">🎁</div>
+                        <div class="step-content">
+                            <h4>20 commandes</h4>
+                            <p>Cadeau surprise + statut VIP</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="loyalty-cta">
+                    <p><i class="fas fa-crown"></i> Programme automatique - Pas de code requis</p>
+                    <a href="https://wa.me/50941955178?text=Bonjour!%20Je%20veux%20en%20savoir%20plus%20sur%20le%20programme%20fidélité" 
+                       class="btn btn-secondary" target="_blank">
+                        <i class="fas fa-info-circle"></i> Plus d'informations
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box glass">
+                <h2 class="newsletter-title">📧 Ne manquez aucune offre !</h2>
+                <p class="newsletter-subtitle">
+                    Inscrivez-vous pour recevoir en exclusivité nos nouvelles promotions
+                </p>
+                
+                <form id="newsletter-form" class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Votre adresse email" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> S'inscrire
+                        </button>
+                    </div>
+                    <p class="privacy-note">
+                        <i class="fas fa-lock"></i> 100% confidentiel. Désinscription à tout moment.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        MO<span class="logo-highlight">SUB</span>LIMATION
+                    </a>
+                    <p class="footer-description">
+                        Personnalisation professionnelle d'articles par sublimation en Haïti.
+                        Vente avant production, zéro stock risqué.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="catalogue.html">Catalogue</a></li>
+                        <li><a href="offres.html" class="active">Offres spéciales</a></li>
+                        <li><a href="ambassadeurs.html">Ambassadeurs</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Personnalisation T-shirts</a></li>
+                        <li><a href="#">Objets promotionnels</a></li>
+                        <li><a href="#">Événements & Groupes</a></li>
+                        <li><a href="#">Entreprises</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <p><i class="fab fa-whatsapp"></i> +509 41 95 51 78</p>
+                        <p><i class="fas fa-envelope"></i> contact@mosublimation.ht</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Port-au-Prince, Haïti</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2024</span> MO Sublimation. Tous droits réservés.</p>
+                <p class="footer-credits">
+                    <i class="fas fa-heart"></i> Développé en Haïti
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/50941955178?text=Bonjour!%20Je%20regarde%20vos%20offres%20spéciales%20et%20je%20veux%20commander" 
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script src="Offre.js"></script>
+</body>
+</html>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Complet | MO Sublimation - Personnalisation en Haïti</title>
+    <meta name="description" content="Découvrez notre catalogue complet d'articles personnalisables par sublimation. T-shirts, tasses, casquettes, objets promotionnels pour particuliers et entreprises.">
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- CSS spécifique au catalogue -->
+    <link rel="stylesheet" href="catalogue.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">MO<span class="logo-highlight">Print</span></span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="catalogue.html" class="nav-link active">Catalogue</a></li>
+                <li><a href="index.html#processus" class="nav-link">Processus</a></li>
+                <li><a href="index.html#ambassadeurs" class="nav-link">Ambassadeurs</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta">
+                    <a href="https://wa.me/50941955178" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Catalogue -->
+    <section class="catalogue-hero">
+        <div class="container">
+            <div class="catalogue-header">
+                <h1>Notre <span class="highlight">Catalogue Complet</span></h1>
+                <p>Découvrez notre gamme complète d'articles personnalisables par sublimation. Qualité professionnelle, design durable et personnalisation illimitée pour tous vos projets.</p>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/50941955178?text=Bonjour%20MO%20Sublimation,%20je%20souhaite%20discuter%20d'un%20projet%20de%20personnalisation" 
+                       class="btn btn-primary btn-large" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Demander un devis personnalisé
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-gradient"></div>
+    </section>
+
+    <!-- Section T-shirts avec navigation horizontale -->
+    <section id="tshirts" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-tshirt"></i> T-shirts & Vêtements</h2>
+                <p>Personnalisation complète sur différents modèles de T-shirts, polos et débardeurs</p>
+            </div>
+            
+            <div class="products-horizontal">
+                <button class="scroll-btn scroll-left" aria-label="Faire défiler vers la gauche">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="products-container">
+                    <div class="products-scroll">
+                        <!-- T-shirt Basic -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-tshirt"></i>
+                                </div>
+                                <span class="product-badge">Best-seller</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>T-shirt Basic</h3>
+                                <p class="product-description">
+                                    T-shirt 100% polyester, coupe standard. Idéal pour les designs simples et élégants.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> Tailles: XS à 3XL</span>
+                                    <span><i class="fas fa-palette"></i> 8 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 3-5 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('T-shirt Basic')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- T-shirt Premium -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder premium">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="product-badge">Premium</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>T-shirt Premium</h3>
+                                <p class="product-description">
+                                    T-shirt 95% polyester / 5% élasthanne. Coupe moderne, matière stretch de qualité supérieure.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> Tailles: S à 2XL</span>
+                                    <span><i class="fas fa-palette"></i> 12 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 4-6 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('T-shirt Premium')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- T-shirt Sport -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder sport">
+                                    <i class="fas fa-running"></i>
+                                </div>
+                                <span class="product-badge">Sport</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>T-shirt Sport</h3>
+                                <p class="product-description">
+                                    T-shirt technique, matière respirante. Parfait pour les équipes sportives et événements actifs.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> Tailles: S à XL</span>
+                                    <span><i class="fas fa-palette"></i> 6 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 5-7 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('T-shirt Sport')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Polo d'entreprise -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <span class="product-badge">Professionnel</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Polo d'entreprise</h3>
+                                <p class="product-description">
+                                    Polo professionnel, matière piqué. Idéal pour les uniformes d'entreprise et événements corporatifs.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> Tailles: S à 3XL</span>
+                                    <span><i class="fas fa-palette"></i> 5 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 5-7 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Polo d\'entreprise')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Débardeur -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-vest"></i>
+                                </div>
+                                <span class="product-badge">Été</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Débardeur</h3>
+                                <p class="product-description">
+                                    Débardeur 100% polyester, coupe décontractée. Parfait pour les événements estivaux et beachwear.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> Tailles: S à XL</span>
+                                    <span><i class="fas fa-palette"></i> 7 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 3-5 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Débardeur')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="scroll-btn scroll-right" aria-label="Faire défiler vers la droite">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="category-footer">
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-palette"></i> Demander un échantillon de couleurs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Tasses & Gourdes -->
+    <section id="tasses" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-mug-hot"></i> Tasses & Gourdes</h2>
+                <p>Personnalisation sur différents modèles de tasses, mugs et gourdes isothermes</p>
+            </div>
+            
+            <div class="products-horizontal">
+                <button class="scroll-btn scroll-left" aria-label="Faire défiler vers la gauche">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="products-container">
+                    <div class="products-scroll">
+                        <!-- Tasse céramique standard -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-mug-hot"></i>
+                                </div>
+                                <span class="product-badge">Classique</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Tasse Céramique</h3>
+                                <p class="product-description">
+                                    Tasse standard 325ml, personnalisation 360°. Résiste au micro-ondes et lave-vaisselle.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-weight"></i> 325ml</span>
+                                    <span><i class="fas fa-palette"></i> Blanc/Crème</span>
+                                    <span><i class="fas fa-clock"></i> 2-4 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Tasse Céramique')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mug magique -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder premium">
+                                    <i class="fas fa-magic"></i>
+                                </div>
+                                <span class="product-badge">Magique</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Mug Magique</h3>
+                                <p class="product-description">
+                                    Mug qui change de couleur avec la chaleur. Effet "thermochromique" impressionnant.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-weight"></i> 300ml</span>
+                                    <span><i class="fas fa-palette"></i> Noir → Couleur</span>
+                                    <span><i class="fas fa-clock"></i> 4-6 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Mug Magique')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Gourde isotherme -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder sport">
+                                    <i class="fas fa-wine-bottle"></i>
+                                </div>
+                                <span class="product-badge">Isotherme</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Gourde 750ml</h3>
+                                <p class="product-description">
+                                    Gourde en acier inoxydable, maintient 12h chaud/24h froid. Design moderne, sans BPA.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-weight"></i> 750ml</span>
+                                    <span><i class="fas fa-palette"></i> 4 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 5-7 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Gourde 750ml')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tasse de voyage -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-suitcase-rolling"></i>
+                                </div>
+                                <span class="product-badge">Voyage</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Tasse de Voyage</h3>
+                                <p class="product-description">
+                                    Tasse avec couvercle étanche, idéale pour le transport. Personnalisation recto.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-weight"></i> 400ml</span>
+                                    <span><i class="fas fa-palette"></i> 3 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 4-6 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Tasse de Voyage')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="scroll-btn scroll-right" aria-label="Faire défiler vers la droite">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Casquettes & Accessoires -->
+    <section id="casquettes" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-hat-cowboy"></i> Casquettes & Accessoires</h2>
+                <p>Personnalisation sur différents modèles de casquettes, sacs et accessoires</p>
+            </div>
+            
+            <div class="products-horizontal">
+                <button class="scroll-btn scroll-left" aria-label="Faire défiler vers la gauche">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="products-container">
+                    <div class="products-scroll">
+                        <!-- Casquette snapback -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-hat-cowboy"></i>
+                                </div>
+                                <span class="product-badge">Snapback</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Casquette Ajustable</h3>
+                                <p class="product-description">
+                                    Casquette snapback ajustable, personnalisation avant/arrière. Matière respirante.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-adjust"></i> Taille unique</span>
+                                    <span><i class="fas fa-palette"></i> 6 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 3-5 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Casquette Ajustable')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Casquette trucker -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder premium">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <span class="product-badge">Trucker</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Casquette Trucker</h3>
+                                <p class="product-description">
+                                    Casquette style trucker, mesh à l'arrière pour ventilation. Look vintage moderne.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-adjust"></i> Taille unique</span>
+                                    <span><i class="fas fa-palette"></i> 4 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 4-6 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Casquette Trucker')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sac tote bag -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <span class="product-badge">Écologique</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Sac Tote Bag</h3>
+                                <p class="product-description">
+                                    Sac réutilisable en polyester, poignées renforcées. Idéal pour événements et boutiques.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> 35x40cm</span>
+                                    <span><i class="fas fa-palette"></i> 5 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 3-5 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Sac Tote Bag')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sac à dos -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder sport">
+                                    <i class="fas fa-hiking"></i>
+                                </div>
+                                <span class="product-badge">École/Bureau</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Sac à Dos</h3>
+                                <p class="product-description">
+                                    Sac à dos polyester, compartiments multiples. Personnalisation recto.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> 30x45cm</span>
+                                    <span><i class="fas fa-palette"></i> 3 couleurs</span>
+                                    <span><i class="fas fa-clock"></i> 5-7 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Sac à Dos')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="scroll-btn scroll-right" aria-label="Faire défiler vers la droite">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Objets Promotionnels -->
+    <section id="promotionnel" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-gift"></i> Objets Promotionnels</h2>
+                <p>Articles personnalisés pour vos campagnes marketing et cadeaux d'affaires</p>
+            </div>
+            
+            <div class="products-horizontal">
+                <button class="scroll-btn scroll-left" aria-label="Faire défiler vers la gauche">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="products-container">
+                    <div class="products-scroll">
+                        <!-- Stylos promotionnels -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-pen"></i>
+                                </div>
+                                <span class="product-badge">Économique</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Stylos Promotionnels</h3>
+                                <p class="product-description">
+                                    Stylos à bille avec logo personnalisé. Encre bleue ou noire, impression une couleur.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-box"></i> Min. 50 unités</span>
+                                    <span><i class="fas fa-palette"></i> 1 couleur</span>
+                                    <span><i class="fas fa-clock"></i> 7-10 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Stylos Promotionnels')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Porte-clés -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder premium">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <span class="product-badge">Populaire</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Porte-clés Sublimés</h3>
+                                <p class="product-description">
+                                    Porte-clés en bois ou acrylique, personnalisation recto. Cadeau d'entreprise idéal.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-box"></i> Min. 25 unités</span>
+                                    <span><i class="fas fa-palette"></i> Pleine couleur</span>
+                                    <span><i class="fas fa-clock"></i> 5-7 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Porte-clés Sublimés')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mousepad -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-mouse"></i>
+                                </div>
+                                <span class="product-badge">Bureau</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Tapiss de Souris</h3>
+                                <p class="product-description">
+                                    Mousepad 25x30cm, surface lisse pour précision. Bords cousus, base anti-dérapante.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> 25x30cm</span>
+                                    <span><i class="fas fa-palette"></i> Pleine couleur</span>
+                                    <span><i class="fas fa-clock"></i> 4-6 jours</span>
+                                </div>
+                                <div="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Tapiss de Souris')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Coque téléphone -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder sport">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <span class="product-badge">Moderne</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Coques Téléphone</h3>
+                                <p class="product-description">
+                                    Coques personnalisées pour iPhone et Samsung. Design plein format, protection renforcée.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-mobile"></i> iPhone/Samsung</span>
+                                    <span><i class="fas fa-palette"></i> Pleine couleur</span>
+                                    <span><i class="fas fa-clock"></i> 5-7 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Coques Téléphone')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Coussin décoratif -->
+                        <div class="product-card-horizontal glass">
+                            <div class="product-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-couch"></i>
+                                </div>
+                                <span class="product-badge">Décoration</span>
+                            </div>
+                            <div class="product-details">
+                                <h3>Coussins Décoratifs</h3>
+                                <p class="product-description">
+                                    Coussin 40x40cm avec design personnalisé. Housse amovible, intérieur polyester.
+                                </p>
+                                <div class="product-specs">
+                                    <span><i class="fas fa-ruler"></i> 40x40cm</span>
+                                    <span><i class="fas fa-palette"></i> Pleine couleur</span>
+                                    <span><i class="fas fa-clock"></i> 6-8 jours</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-primary btn-small" onclick="generateWhatsAppQuote('Coussins Décoratifs')">
+                                        <i class="fab fa-whatsapp"></i> Demander un devis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="scroll-btn scroll-right" aria-label="Faire défiler vers la droite">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation rapide entre catégories -->
+    <section class="category-nav">
+        <div class="container">
+            <div class="category-nav-grid">
+                <a href="#tshirts" class="category-nav-item">
+                    <i class="fas fa-tshirt"></i>
+                    <span>T-shirts</span>
+                </a>
+                <a href="#tasses" class="category-nav-item">
+                    <i class="fas fa-mug-hot"></i>
+                    <span>Tasses</span>
+                </a>
+                <a href="#casquettes" class="category-nav-item">
+                    <i class="fas fa-hat-cowboy"></i>
+                    <span>Casquettes</span>
+                </a>
+                <a href="#promotionnel" class="category-nav-item">
+                    <i class="fas fa-gift"></i>
+                    <span>Promotionnel</span>
+                </a>
+                <a href="#contact" class="category-nav-item">
+                    <i class="fas fa-headset"></i>
+                    <span>Conseil</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Packs -->
+    <section class="packs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Packs <span class="highlight">Économiques</span></h2>
+                <p class="section-subtitle">
+                    Nos offres groupées pour économiser sur vos projets
+                </p>
+            </div>
+            
+            <div class="packs-grid">
+                <!-- Pack Starter -->
+                <div class="pack-card glass">
+                    <div class="pack-header">
+                        <span class="pack-badge">Le plus populaire</span>
+                        <h3>Pack Starter</h3>
+                        <div class="pack-price">2,500 HTG <span>/pack</span></div>
+                        <p>Idéal pour événements familiaux</p>
+                    </div>
+                    <div class="pack-items">
+                        <h4>Inclus :</h4>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 5 T-shirts personnalisés</li>
+                            <li><i class="fas fa-check"></i> 2 tasses céramiques</li>
+                            <li><i class="fas fa-check"></i> 1 casquette</li>
+                            <li><i class="fas fa-check"></i> Design simple inclus</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="generateWhatsAppQuote('Pack Starter')">
+                        Commander ce pack
+                    </button>
+                </div>
+                
+                <!-- Pack Business -->
+                <div class="pack-card glass">
+                    <div class="pack-header">
+                        <span class="pack-badge">Pour entreprises</span>
+                        <h3>Pack Business</h3>
+                        <div class="pack-price">7,500 HTG <span>/pack</span></div>
+                        <p>Parfait pour petites entreprises</p>
+                    </div>
+                    <div class="pack-items">
+                        <h4>Inclus :</h4>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 10 polos d'entreprise</li>
+                            <li><i class="fas fa-check"></i> 5 tasses avec logo</li>
+                            <li><i class="fas fa-check"></i> 20 stylos promotionnels</li>
+                            <li><i class="fas fa-check"></i> Design professionnel inclus</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="generateWhatsAppQuote('Pack Business')">
+                        Commander ce pack
+                    </button>
+                </div>
+                
+                <!-- Pack Événement -->
+                <div class="pack-card glass">
+                    <div class="pack-header">
+                        <span class="pack-badge">Grands événements</span>
+                        <h3>Pack Événement</h3>
+                        <div class="pack-price">15,000 HTG <span>/pack</span></div>
+                        <p>Pour conférences et grands groupes</p>
+                    </div>
+                    <div class="pack-items">
+                        <h4>Inclus :</h4>
+                        <ul class="product-features">
+                            <li><i class="fas fa-check"></i> 25 T-shirts personnalisés</li>
+                            <li><i class="fas fa-check"></i> 10 gourdes isothermes</li>
+                            <li><i class="fas fa-check"></i> 25 sacs tote bag</li>
+                            <li><i class="fas fa-check"></i> Design complet inclus</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="generateWhatsAppQuote('Pack Événement')">
+                        Commander ce pack
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="catalogue-cta">
+        <div class="container">
+            <h2>Vous ne trouvez pas ce que vous cherchez ?</h2>
+            <p>Contactez-nous pour discuter de votre projet sur mesure. Nous pouvons personnaliser presque n'importe quel article en polyester.</p>
+            
+            <div class="hero-buttons">
+                <a href="https://wa.me/50941955178?text=Bonjour%20MO%20Sublimation,%20j'ai%20un%20projet%20spécial%20et%20je%20souhaite%20discuter%20des%20possibilités" 
+                   class="btn btn-primary btn-large" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Discuter d'un projet sur mesure
+                </a>
+                <a href="index.html#contact" class="btn btn-secondary btn-large">
+                    <i class="fas fa-envelope"></i> Demander un catalogue complet
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        MO<span class="logo-highlight">Print</span>LIMATION
+                    </a>
+                    <p class="footer-description">
+                        Personnalisation professionnelle d'articles par sublimation en Haïti.
+                        Vente avant production, zéro stock risqué.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Liens rapides</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="catalogue.html">Catalogue</a></li>
+                        <li><a href="ambassadeurs.html">Devenir Ambassadeur</a></li>
+                        <li><a href="partenaires.html">Partenariats</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Catégories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#tshirts">T-shirts & Vêtements</a></li>
+                        <li><a href="#tasses">Tasses & Gourdes</a></li>
+                        <li><a href="#casquettes">Casquettes & Accessoires</a></li>
+                        <li><a href="#promotionnel">Objets Promotionnels</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <p><i class="fab fa-whatsapp"></i> +509 41 95 51 78</p>
+                        <p><i class="fas fa-envelope"></i> contact@mosublimation.ht</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Port-au-Prince, Haïti</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2026</span> MO Sublimation. Tous droits réservés.</p>
+                <p class="footer-credits">
+                    Site développé avec <i class="fas fa-heart"></i> en Haïti
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/50941955178" class="whatsapp-float" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <script src="catalogue.js"></script>
+</body>
+</html>

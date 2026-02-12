@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Complet | MO Sublimation - Produits personnalisés en Haïti</title>
+    <meta name="description" content="Découvrez notre catalogue complet d'articles personnalisables par sublimation. T-shirts, tasses, casquettes, objets promotionnels. Qualité professionnelle en Haïti.">
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Commun -->
+    <link rel="stylesheet" href="style.css">
+    <!-- CSS Spécifique Catalogue -->
+    <link rel="stylesheet" href="Catalogue.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">MO<span class="logo-highlight">SUB</span></span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="catalogue.html" class="nav-link active">Catalogue</a></li>
+                <li><a href="#" class="nav-link">Créateur</a></li>
+                <li><a href="index.html#processus" class="nav-link">Processus</a></li>
+                <li><a href="#" class="nav-link">Ambassadeurs</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                <li class="nav-cta">
+                    <a href="https://wa.me/50941955178" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Catalogue -->
+    <header class="catalogue-header">
+        <div class="container">
+            <div class="catalogue-hero">
+                <h1 class="catalogue-title">Catalogue <span class="highlight">Complet</span></h1>
+                <p class="catalogue-subtitle">
+                    Découvrez tous nos articles personnalisables. Cliquez sur un produit pour plus de détails ou demandez un devis personnalisé.
+                </p>
+                
+                <!-- Statistiques -->
+                <div class="catalogue-stats">
+                    <div class="stat-card glass">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Modèles disponibles</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Devis rapide</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Stock risqué</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="catalogue-main">
+        <div class="container">
+            <!-- Barre de contrôle -->
+            <div class="catalogue-controls">
+                <!-- Filtres -->
+                <div class="filters-section">
+                    <h3><i class="fas fa-filter"></i> Filtrer par catégorie</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Tous les produits</button>
+                        <button class="filter-btn" data-filter="tshirt">T-shirts & Polos</button>
+                        <button class="filter-btn" data-filter="tasse">Tasses & Gourdes</button>
+                        <button class="filter-btn" data-filter="casquette">Casquettes</button>
+                        <button class="filter-btn" data-filter="objet">Objets promotionnels</button>
+                        <button class="filter-btn" data-filter="evenement">Événements</button>
+                    </div>
+                </div>
+                
+                <!-- Tri -->
+                <div class="sort-section">
+                    <div class="sort-select">
+                        <label for="sort-by"><i class="fas fa-sort-amount-down"></i> Trier par :</label>
+                        <select id="sort-by" class="sort-select-input">
+                            <option value="popular">Plus populaires</option>
+                            <option value="name">Nom (A-Z)</option>
+                            <option value="price-low">Prix (bas à haut)</option>
+                            <option value="price-high">Prix (haut à bas)</option>
+                            <option value="new">Nouveautés</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Affichage -->
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" title="Vue grille">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" title="Vue liste">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille de produits -->
+            <div class="products-container">
+                <div class="products-grid" id="products-grid">
+                    <!-- Produit 1 -->
+                    <div class="product-item glass" data-category="tshirt" data-popular="true" data-new="true">
+                        <div class="product-badge new">Nouveau</div>
+                        <div class="product-image">
+                            <div class="image-placeholder product-tshirt">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="1">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">T-shirt Sport Performance</h3>
+                            <p class="product-description">100% polyester, idéal pour le sport. Qualité sublimation premium.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-ruler"></i> Toutes tailles</span>
+                                <span class="spec"><i class="fas fa-palette"></i> Personnalisation totale</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">750 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="T-shirt Sport Performance">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 2 -->
+                    <div class="product-item glass" data-category="tasse" data-popular="true">
+                        <div class="product-badge popular">Populaire</div>
+                        <div class="product-image">
+                            <div class="image-placeholder product-mug">
+                                <i class="fas fa-mug-hot"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="2">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tasse Céramique Premium</h3>
+                            <p class="product-description">Résistante à la chaleur, design durable, personnalisation recto-verso.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-thermometer-full"></i> Résiste à 120°C</span>
+                                <span class="spec"><i class="fas fa-shield-alt"></i> Lavable au lave-vaisselle</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">500 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Tasse Céramique Premium">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 3 -->
+                    <div class="product-item glass" data-category="casquette" data-popular="true">
+                        <div class="product-image">
+                            <div class="image-placeholder product-cap">
+                                <i class="fas fa-hat-cowboy"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="3">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Casquette Adjustable Pro</h3>
+                            <p class="product-description">Personnalisation avant et arrière. Tissu respirant, réglage universel.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-adjust"></i> Réglable</span>
+                                <span class="spec"><i class="fas fa-sun"></i> Protection UV</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">850 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Casquette Adjustable Pro">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 4 -->
+                    <div class="product-item glass" data-category="objet">
+                        <div class="product-badge new">Nouveau</div>
+                        <div class="product-image">
+                            <div class="image-placeholder product-pen">
+                                <i class="fas fa-pen"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="4">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Stylo Promotionnel Luxe</h3>
+                            <p class="product-description">Idéal pour entreprises. Métal avec gravure, boîte cadeau incluse.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-gem"></i> Finition métal</span>
+                                <span class="spec"><i class="fas fa-box"></i> Boîte cadeau</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">250 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Stylo Promotionnel Luxe">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 5 -->
+                    <div class="product-item glass" data-category="tshirt">
+                        <div class="product-image">
+                            <div class="image-placeholder product-polo">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="5">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Polo d'Entreprise</h3>
+                            <p class="product-description">Élégant et professionnel. Parfait pour les uniformes d'entreprise.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-tshirt"></i> 100% coton</span>
+                                <span class="spec"><i class="fas fa-medal"></i> Qualité premium</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">1200 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Polo d'Entreprise">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 6 -->
+                    <div class="product-item glass" data-category="tasse">
+                        <div class="product-image">
+                            <div class="image-placeholder product-bottle">
+                                <i class="fas fa-wine-bottle"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="6">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Gourde Isotherme 500ml</h3>
+                            <p class="product-description">Garde les boissons chaudes 12h, froides 24h. Design moderne.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-temperature-low"></i> Isolation 24h</span>
+                                <span class="spec"><i class="fas fa-recycle"></i> Sans BPA</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">1500 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Gourde Isotherme 500ml">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 7 -->
+                    <div class="product-item glass" data-category="objet">
+                        <div class="product-image">
+                            <div class="image-placeholder product-keychain">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="7">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Porte-clés Personnalisé</h3>
+                            <p class="product-description">PVC souple ou métal. Idéal pour cadeaux d'entreprise ou événements.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-shield-alt"></i> Résistant</span>
+                                <span class="spec"><i class="fas fa-bolt"></i> Livraison rapide</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">À partir de</span>
+                                    <span class="price-amount">180 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Porte-clés Personnalisé">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produit 8 -->
+                    <div class="product-item glass" data-category="evenement">
+                        <div class="product-badge popular">Événement</div>
+                        <div class="product-image">
+                            <div class="image-placeholder product-event">
+                                <i class="fas fa-glass-cheers"></i>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="quick-view" data-product="8">
+                                    <i class="fas fa-eye"></i> Voir détails
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Pack Événement Mariage</h3>
+                            <p class="product-description">T-shirts, tasses, porte-clés personnalisés pour votre grand jour.</p>
+                            <div class="product-specs">
+                                <span class="spec"><i class="fas fa-users"></i> 50+ unités</span>
+                                <span class="spec"><i class="fas fa-percent"></i> Réduction groupe</span>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-label">Pack à partir de</span>
+                                    <span class="price-amount">25 000 HTG</span>
+                                </div>
+                                <button class="btn btn-outline btn-small btn-quote" data-product="Pack Événement Mariage">
+                                    <i class="fab fa-whatsapp"></i> Devis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="pagination-btn disabled">
+                        <i class="fas fa-chevron-left"></i> Précédent
+                    </button>
+                    <div class="pagination-numbers">
+                        <button class="page-number active">1</button>
+                        <button class="page-number">2</button>
+                        <button class="page-number">3</button>
+                        <span class="page-dots">...</span>
+                        <button class="page-number">8</button>
+                    </div>
+                    <button class="pagination-btn">
+                        Suivant <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar (sur desktop) -->
+            <aside class="catalogue-sidebar">
+                <div class="sidebar-widget glass">
+                    <h3><i class="fas fa-shipping-fast"></i> Livraison rapide</h3>
+                    <p>Port-au-Prince : 2-3 jours</p>
+                    <p>Province : 5-7 jours</p>
+                </div>
+                
+                <div class="sidebar-widget glass">
+                    <h3><i class="fas fa-percentage"></i> Remises quantité</h3>
+                    <ul class="discount-list">
+                        <li>10-24 unités : -10%</li>
+                        <li>25-49 unités : -15%</li>
+                        <li>50+ unités : -20%</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-widget glass">
+                    <h3><i class="fas fa-question-circle"></i> Besoin d'aide ?</h3>
+                    <p>Notre équipe vous guide dans votre choix.</p>
+                    <a href="https://wa.me/50941955178" class="btn btn-primary btn-small btn-full" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Conseil personnalisé
+                    </a>
+                </div>
+                
+                <div class="sidebar-widget glass">
+                    <h3><i class="fas fa-calendar-alt"></i> Événement à venir ?</h3>
+                    <p>Conférence, mariage, anniversaire ?</p>
+                    <a href="index.html#contact" class="btn btn-outline btn-small btn-full">
+                        <i class="fas fa-envelope"></i> Demander un devis événement
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Modal Détail Produit -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content glass">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <!-- Contenu chargé dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content glass">
+                <h2>Besoin d'un devis personnalisé ?</h2>
+                <p>Contactez-nous directement sur WhatsApp pour un devis rapide et personnalisé selon vos besoins spécifiques.</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/50941955178" class="btn btn-primary btn-large" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Devis WhatsApp immédiat
+                    </a>
+                    <a href="index.html#contact" class="btn btn-secondary btn-large">
+                        <i class="fas fa-phone-alt"></i> Nous appeler
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        MO<span class="logo-highlight">Print</span>
+                    </a>
+                    <p class="footer-description">
+                        Création et personnalisation sur mesure en Haïti
+                        Toutes techniques : sublimation, broderie, sérigraphie, DTF/DTG, gravure laser, flocage/flex, impression UV.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Catégories</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalogue.html?category=tshirt">T-shirts & Polos</a></li>
+                        <li><a href="catalogue.html?category=tasse">Tasses & Gourdes</a></li>
+                        <li><a href="catalogue.html?category=casquette">Casquettes</a></li>
+                        <li><a href="catalogue.html?category=objet">Objets promotionnels</a></li>
+                        <li><a href="catalogue.html?category=evenement">Événements</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informations</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#processus">Comment commander</a></li>
+                        <li><a href="Ambassadeur.html">Devenir ambassadeur</a></li>
+                        <li><a href="livraison.html">Livraison & Retours</a></li>
+                        <li><a href="Confidentialite.html">Confidentialité</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <p><i class="fab fa-whatsapp"></i> +509 41 95 51 78</p>
+                        <p><i class="fas fa-envelope"></i> contact@moprint.ht</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Port-au-Prince, Haïti</p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2024</span> MOPrint. Tous droits réservés.</p>
+                <p class="footer-credits">
+                    Site développé avec <i class="fas fa-heart"></i> en Haïti
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/50941955178" class="whatsapp-float" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <script src="Catalogue.js"></script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | MO Sublimation - Créez votre compte</title>
+    <meta name="description" content="Inscrivez-vous sur MO Sublimation pour passer commande facilement, suivre vos projets et bénéficier d'offres exclusives.">
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- CSS Inscription -->
+    <link rel="stylesheet" href="inscription.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- CSRF Token -->
+    <?php
+    require_once 'config/session.php';
+    $csrf_token = SessionManager::generateCSRFToken();
+    ?>
+    <meta name="csrf-token" content="<?php echo $csrf_token; ?>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">MO<span class="logo-highlight">Print</span></span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="catalogue.html" class="nav-link">Catalogue</a></li>
+                <li><a href="inscription.html" class="nav-link active">Inscription</a></li>
+                <li><a href="connexion.html" class="nav-link">Connexion</a></li>
+                <li class="nav-cta">
+                    <a href="https://wa.me/50941955178" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Inscription -->
+    <section class="inscription-hero">
+        <div class="container">
+            <div class="inscription-header">
+                <h1>Créez votre <span class="highlight">compte</span></h1>
+                <p>Rejoignez MO Sublimation pour passer commande rapidement, suivre vos projets et bénéficier d'offres exclusives</p>
+            </div>
+        </div>
+        <div class="hero-gradient"></div>
+    </section>
+
+    <!-- Section Inscription -->
+    <section class="inscription-section">
+        <div class="container">
+            <div class="inscription-grid">
+                <!-- Formulaire d'inscription -->
+                <div class="inscription-form-container glass">
+                    <div class="form-header">
+                        <h2><i class="fas fa-user-plus"></i> Nouveau compte</h2>
+                        <p>Déjà inscrit ? <a href="connexion.html">Connectez-vous</a></p>
+                    </div>
+                    
+                    <!-- Affichage des erreurs PHP -->
+                    <?php if (isset($_SESSION['form_errors']) && !empty($_SESSION['form_errors'])): ?>
+                        <div class="form-errors">
+                            <?php foreach ($_SESSION['form_errors'] as $field => $error): ?>
+                                <div class="error-message">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <?php echo htmlspecialchars($error); ?>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php 
+                        // Récupérer les données du formulaire
+                        $form_data = $_SESSION['form_data'] ?? [];
+                        unset($_SESSION['form_errors'], $_SESSION['form_data']);
+                        ?>
+                    <?php endif; ?>
+                    
+                    <form id="inscription-form" class="inscription-form" method="POST" action="php/inscription.php">
+                        <!-- Token CSRF -->
+                        <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
+                        
+                        <!-- Type de compte -->
+                        <div class="form-group account-type">
+                            <label>Type de compte *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="type_compte" value="particulier" 
+                                           <?php echo (!isset($form_data['type_compte']) || $form_data['type_compte'] === 'particulier') ? 'checked' : ''; ?>>
+                                    <span class="radio-custom"></span>
+                                    <i class="fas fa-user"></i> Particulier
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="type_compte" value="entreprise"
+                                           <?php echo (isset($form_data['type_compte']) && $form_data['type_compte'] === 'entreprise') ? 'checked' : ''; ?>>
+                                    <span class="radio-custom"></span>
+                                    <i class="fas fa-building"></i> Entreprise
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="type_compte" value="ambassadeur"
+                                           <?php echo (isset($form_data['type_compte']) && $form_data['type_compte'] === 'ambassadeur') ? 'checked' : ''; ?>>
+                                    <span class="radio-custom"></span>
+                                    <i class="fas fa-handshake"></i> Ambassadeur
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Informations personnelles -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prenom">Prénom *</label>
+                                <input type="text" id="prenom" name="prenom" 
+                                       placeholder="Votre prénom" 
+                                       value="<?php echo htmlspecialchars($form_data['prenom'] ?? ''); ?>"
+                                       required>
+                                <i class="fas fa-user input-icon"></i>
+                                <div class="field-error" id="error-prenom"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" name="nom" 
+                                       placeholder="Votre nom"
+                                       value="<?php echo htmlspecialchars($form_data['nom'] ?? ''); ?>"
+                                       required>
+                                <i class="fas fa-user input-icon"></i>
+                                <div class="field-error" id="error-nom"></div>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Adresse email *</label>
+                            <input type="email" id="email" name="email" 
+                                   placeholder="exemple@email.com"
+                                   value="<?php echo htmlspecialchars($form_data['email'] ?? ''); ?>"
+                                   required>
+                            <i class="fas fa-envelope input-icon"></i>
+                            <div class="field-error" id="error-email"></div>
+                            <div class="field-success" id="success-email"></div>
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div class="form-group">
+                            <label for="telephone">Téléphone / WhatsApp *</label>
+                            <input type="tel" id="telephone" name="telephone" 
+                                   placeholder="+509 XX XX XXXX"
+                                   value="<?php echo htmlspecialchars($form_data['telephone'] ?? ''); ?>"
+                                   required>
+                            <i class="fab fa-whatsapp input-icon"></i>
+                            <div class="field-error" id="error-telephone"></div>
+                            <div class="field-success" id="success-telephone"></div>
+                        </div>
+
+                        <!-- Mot de passe -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">Mot de passe *</label>
+                                <div class="password-field">
+                                    <input type="password" id="password" name="mot_de_passe" 
+                                           placeholder="Minimum 8 caractères" required>
+                                    <i class="fas fa-eye toggle-password"></i>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar"></div>
+                                    <span class="strength-text">Entrez un mot de passe</span>
+                                </div>
+                                <div class="field-error" id="error-password"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirm-password">Confirmer le mot de passe *</label>
+                                <div class="password-field">
+                                    <input type="password" id="confirm-password" name="confirm_mot_de_passe" 
+                                           placeholder="Confirmez votre mot de passe" required>
+                                    <i class="fas fa-eye toggle-password"></i>
+                                </div>
+                                <div class="password-match"></div>
+                                <div class="field-error" id="error-confirm-password"></div>
+                            </div>
+                        </div>
+
+                        <!-- Champs spécifiques Entreprise -->
+                        <div id="entreprise-fields" class="conditional-fields" 
+                             style="display: <?php echo (isset($form_data['type_compte']) && $form_data['type_compte'] === 'entreprise') ? 'block' : 'none'; ?>;">
+                            <div class="form-group">
+                                <label for="entreprise-nom">Nom de l'entreprise *</label>
+                                <input type="text" id="entreprise-nom" name="entreprise_nom" 
+                                       placeholder="Nom de votre entreprise"
+                                       value="<?php echo htmlspecialchars($form_data['entreprise_nom'] ?? ''); ?>">
+                                <i class="fas fa-building input-icon"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="entreprise-nif">NIF / Numéro d'identification</label>
+                                <input type="text" id="entreprise-nif" name="entreprise_nif" 
+                                       placeholder="NIF (optionnel)"
+                                       value="<?php echo htmlspecialchars($form_data['entreprise_nif'] ?? ''); ?>">
+                                <i class="fas fa-id-card input-icon"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="entreprise-site">Site web</label>
+                                <input type="url" id="entreprise-site" name="entreprise_site" 
+                                       placeholder="https://www.exemple.com"
+                                       value="<?php echo htmlspecialchars($form_data['entreprise_site'] ?? ''); ?>">
+                                <i class="fas fa-globe input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Champs spécifiques Ambassadeur -->
+                        <div id="ambassadeur-fields" class="conditional-fields" 
+                             style="display: <?php echo (isset($form_data['type_compte']) && $form_data['type_compte'] === 'ambassadeur') ? 'block' : 'none'; ?>;">
+                            <div class="form-group">
+                                <label for="ambassadeur-source">Comment avez-vous connu MO Sublimation ? *</label>
+                                <select id="ambassadeur-source" name="ambassadeur_source">
+                                    <option value="">Sélectionnez une option</option>
+                                    <option value="reseaux" <?php echo (isset($form_data['ambassadeur_source']) && $form_data['ambassadeur_source'] === 'reseaux') ? 'selected' : ''; ?>>Réseaux sociaux</option>
+                                    <option value="ami" <?php echo (isset($form_data['ambassadeur_source']) && $form_data['ambassadeur_source'] === 'ami') ? 'selected' : ''; ?>>Recommandation d'un ami</option>
+                                    <option value="evenement" <?php echo (isset($form_data['ambassadeur_source']) && $form_data['ambassadeur_source'] === 'evenement') ? 'selected' : ''; ?>>Événement / Salon</option>
+                                    <option value="publicite" <?php echo (isset($form_data['ambassadeur_source']) && $form_data['ambassadeur_source'] === 'publicite') ? 'selected' : ''; ?>>Publicité</option>
+                                    <option value="autre" <?php echo (isset($form_data['ambassadeur_source']) && $form_data['ambassadeur_source'] === 'autre') ? 'selected' : ''; ?>>Autre</option>
+                                </select>
+                                <i class="fas fa-search input-icon"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="ambassadeur-motivation">Pourquoi souhaitez-vous devenir ambassadeur ? *</label>
+                                <textarea id="ambassadeur-motivation" name="ambassadeur_motivation" 
+                                          rows="3" placeholder="Expliquez brièvement votre motivation..."><?php echo htmlspecialchars($form_data['ambassadeur_motivation'] ?? ''); ?></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="ambassadeur-reseaux">Vos réseaux sociaux (liens)</label>
+                                <input type="text" id="ambassadeur-reseaux" name="ambassadeur_reseaux" 
+                                       placeholder="Instagram, Facebook, TikTok..."
+                                       value="<?php echo htmlspecialchars($form_data['ambassadeur_reseaux'] ?? ''); ?>">
+                                <i class="fas fa-share-alt input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Adresse (optionnelle) -->
+                        <div class="form-group">
+                            <label for="adresse">Adresse (optionnelle)</label>
+                            <input type="text" id="adresse" name="adresse" 
+                                   placeholder="Votre adresse pour la livraison"
+                                   value="<?php echo htmlspecialchars($form_data['adresse'] ?? ''); ?>">
+                            <i class="fas fa-map-marker-alt input-icon"></i>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ville">Ville</label>
+                                <input type="text" id="ville" name="ville" 
+                                       placeholder="Ville"
+                                       value="<?php echo htmlspecialchars($form_data['ville'] ?? ''); ?>">
+                                <i class="fas fa-city input-icon"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="code-postal">Code postal</label>
+                                <input type="text" id="code-postal" name="code_postal" 
+                                       placeholder="Code postal"
+                                       value="<?php echo htmlspecialchars($form_data['code_postal'] ?? ''); ?>">
+                                <i class="fas fa-mail-bulk input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Acceptation conditions -->
+                        <div class="form-group terms-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="accept-terms" name="accept_terms" required>
+                                <span class="checkbox-custom"></span>
+                                <span>J'accepte les <a href="/cgu.php" target="_blank">conditions générales d'utilisation</a> et la <a href="/confidentialite.php" target="_blank">politique de confidentialité</a> *</span>
+                            </label>
+                            <div class="field-error" id="error-terms"></div>
+                        </div>
+
+                        <div class="form-group terms-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="accept-newsletter" name="accept_newsletter"
+                                       <?php echo (isset($form_data['accept_newsletter']) && $form_data['accept_newsletter'] === 'on') ? 'checked' : ''; ?>>
+                                <span class="checkbox-custom"></span>
+                                <span>Je souhaite recevoir les offres promotionnelles et actualités par email</span>
+                            </label>
+                        </div>
+
+                        <!-- Bouton d'inscription -->
+                        <button type="submit" class="btn btn-primary btn-full btn-large" id="submit-btn">
+                            <i class="fas fa-user-plus"></i> Créer mon compte
+                        </button>
+
+                        <div class="form-footer">
+                            <p>En vous inscrivant, vous acceptez nos <a href="/cgu.php">conditions d'utilisation</a> et notre <a href="/confidentialite.php">politique de confidentialité</a>.</p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sidebar - Avantages inscription -->
+                <div class="inscription-sidebar">
+                    <div class="sidebar-card glass">
+                        <h3><i class="fas fa-gift"></i> Avantages membres</h3>
+                        
+                        <div class="benefits-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>Commandes express</h4>
+                                    <p>Commandez en 1-clic avec vos informations pré-enregistrées</p>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>Suivi des commandes</h4>
+                                    <p>Suivez l'avancement de vos projets en temps réel</p>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-percent"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>Offres exclusives</h4>
+                                    <p>Bénéficiez de réductions réservées aux membres</p>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>Devis automatiques</h4>
+                                    <p>Générez des devis instantanés pour vos projets</p>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>Favoris</h4>
+                                    <p>Sauvegardez vos designs et articles préférés</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-cta">
+                            <p><strong>Déjà plus de 500+ membres</strong></p>
+                            <div class="member-stats">
+                                <div class="stat">
+                                    <span class="stat-number">150+</span>
+                                    <span class="stat-label">Ambassadeurs</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">350+</span>
+                                    <span class="stat-label">Clients</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">50+</span>
+                                    <span class="stat-label">Entreprises</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte WhatsApp -->
+                    <div class="sidebar-whatsapp glass">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>Besoin d'aide ?</h4>
+                        <p>Notre équipe est disponible sur WhatsApp pour vous aider</p>
+                        <a href="https://wa.me/50941955178" class="btn btn-whatsapp btn-full" target="_blank">
+                            <i class="fab fa-whatsapp"></i> +509 41 95 51 78
+                        </a>
+                    </div>
+
+                    <!-- Témoignage -->
+                    <div class="sidebar-testimonial glass">
+                        <div class="testimonial-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "L'inscription a été rapide et simple. Maintenant je commande en quelques clics et je reçois mes devis en 5 minutes !"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="author-info">
+                                <strong>Marie C.</strong>
+                                <span>Cliente régulière</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avantages -->
+    <section class="advantages-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Pourquoi créer un <span class="highlight">compte</span> ?</h2>
+                <p class="section-subtitle">
+                    Rejoignez notre communauté et profitez d'une expérience personnalisée
+                </p>
+            </div>
+            
+            <div class="advantages-grid">
+                <div class="advantage-card glass">
+                    <div class="advantage-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Rapidité</h3>
+                    <p>Commandez en quelques clics sans ressaisir vos informations à chaque fois</p>
+                </div>
+                
+                <div class="advantage-card glass">
+                    <div class="advantage-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Suivi en temps réel</h3>
+                    <p>Visualisez l'état d'avancement de vos projets de personnalisation</p>
+                </div>
+                
+                <div class="advantage-card glass">
+                    <div class="advantage-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Prix membres</h3>
+                    <p>Bénéficiez de tarifs préférentiels et d'offres exclusives</p>
+                </div>
+                
+                <div class="advantage-card glass">
+                    <div class="advantage-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h3>Historique complet</h3>
+                    <p>Retrouvez toutes vos commandes et devis dans votre espace personnel</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        MO<span class="logo-highlight">SUB</span>LIMATION
+                    </a>
+                    <p class="footer-description">
+                        Personnalisation professionnelle d'articles par sublimation en Haïti.
+                        Vente avant production, zéro stock risqué.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Mon compte</h4>
+                    <ul class="footer-links">
+                        <li><a href="inscription.html">Créer un compte</a></li>
+                        <li><a href="connexion.html">Se connecter</a></li>
+                        <li><a href="commande.html">Suivre ma commande</a></li>
+                        <li><a href="devis.html">Demander un devis</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Informations</h4>
+                    <ul class="footer-links">
+                        <li><a href="cgu.html">Conditions générales</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <p><i class="fab fa-whatsapp"></i> +509 41 95 51 78</p>
+                        <p><i class="fas fa-envelope"></i> contact@mosublimation.ht</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Port-au-Prince, Haïti</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2026</span> MO Sublimation. Tous droits réservés.</p>
+                <p class="footer-credits">
+                    Site développé avec <i class="fas fa-heart"></i> en Haïti
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/50941955178" class="whatsapp-float" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    <script src="inscription.js"></script>
+</body>
+</html>
